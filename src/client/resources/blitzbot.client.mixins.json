@@ -1,0 +1,7 @@
+{
+	"required": true,
+	"package": "dev.adem.autobuilder.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": ["BlockItemInvoker", "LevelMixin", "MinecraftMixin", "MouseHandlerMixin", "PlayerMixin"],
+	"injectors": { "defaultRequire": 1 }
+}

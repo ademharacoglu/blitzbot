@@ -1,0 +1,58 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+loom {
+	splitEnvironmentSourceSets()
+	mods {
+		blitzbot {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+// In-game playtests live in src/gametest and never ship in the mod jar.
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'blitzbot-test'
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+repositories {
+	exclusiveContent {
+		forRepository { maven { url = "https://api.modrinth.com/maven" } }
+		filter { includeGroup "maven.modrinth" }
+	}
+}
+
+dependencies {
+	// Optional at runtime: only used to read placements when Litematica is installed.
+	clientCompileOnly "maven.modrinth:litematica:wY6SgUwn"
+	clientCompileOnly "maven.modrinth:malilib:231JjEDd"
+	gametestCompileOnly "maven.modrinth:litematica:wY6SgUwn"
+	gametestCompileOnly "maven.modrinth:malilib:231JjEDd"
+	// AB_LITEMATICA=1 plays the tests with Litematica in the game.
+	if (System.getenv('AB_LITEMATICA')) {
+		gametestRuntimeOnly "maven.modrinth:litematica:wY6SgUwn"
+		gametestRuntimeOnly "maven.modrinth:malilib:231JjEDd"
+	}
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def version = project.version
+	inputs.property 'version', version
+	filesMatching('fabric.mod.json') { expand 'version': version }
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 25
+	options.encoding = 'UTF-8'
+}

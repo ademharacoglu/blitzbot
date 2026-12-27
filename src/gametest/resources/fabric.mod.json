@@ -1,0 +1,10 @@
+{
+	"schemaVersion": 1,
+	"id": "blitzbot-test",
+	"version": "1.0.0",
+	"name": "Blitzbot playtests",
+	"environment": "client",
+	"entrypoints": { "fabric-client-gametest": ["dev.adem.autobuilder.test.PlayTest"] },
+	"mixins": ["blitzbot-test.mixins.json"],
+	"depends": { "blitzbot": "*" }
+}

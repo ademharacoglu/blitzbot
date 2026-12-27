@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "blitzbot",
+	"provides": ["autobuilder"],
+	"version": "${version}",
+	"name": "Blitzbot",
+	"description": "Builds .litematic schematics for you: walks, scaffolds, places every block with the right rotation and restocks from shulker boxes.",
+	"authors": ["Adem"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": { "client": ["dev.adem.autobuilder.AutoBuilder"] },
+	"mixins": [{ "config": "blitzbot.client.mixins.json", "environment": "client" }],
+	"depends": {
+		"fabricloader": ">=0.19.0",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": { "litematica": "*" }
+}
